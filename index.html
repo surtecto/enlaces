@@ -1,5 +1,19 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
+<script>
+/* En Google Sites, el teléfono recibe la página con ancho de computadora y más alta que la pantalla.
+   Acá se la vuelve a su tamaño real: la web se abre adentro de un marco del ancho del teléfono, agrandado. */
+(()=>{let dentro=false;try{dentro=parent!==self&&parent.location.host===location.host}catch{}
+if(self===top||dentro||!/github\.io$/.test(location.hostname)||!matchMedia('(pointer:coarse)').matches)return;
+document.write('<body style="margin:0;overflow:hidden;background:#2F3940"><plaintext style="display:none">');
+const f=document.createElement('iframe');f.src=location.href;f.title='Surtectura.s';f.allow='autoplay; fullscreen; encrypted-media';f.style.cssText='position:fixed;left:0;top:0;border:0;transform-origin:0 0';
+let visto=1e9;const mide=()=>{const W=innerWidth,H=innerHeight,a=W>H,s=[screen.width,screen.height],sw=Math.min(a?Math.max(...s):Math.min(...s),outerWidth||1e9);
+let k=Math.max(1,W/sw);if(H/W>1.65&&W>600)k=Math.max(k,W/412);if(k<1.12)k=1;
+const h=Math.min(H-56*k,visto>H*.5?visto:1e9);f.style.width=W/k+'px';f.style.height=h/k+'px';f.style.transform=k>1?`scale(${k})`:''};
+mide();document.body.append(f);addEventListener('resize',mide);
+new IntersectionObserver(e=>{const r=e[e.length-1].intersectionRect;if(r.height){visto=r.bottom;mide()}},{threshold:Array.from({length:41},(_,i)=>i/40)}).observe(Object.assign(document.body.appendChild(document.createElement('div')),{style:'position:fixed;inset:0;pointer-events:none;z-index:-1'}))
+})()
+</script>
 <title>Surtectura.s, enlaces</title>
 <meta name="claude:search" content="Página de enlaces de Juan Patricio Addesso, arquitecto, y de Surtectura.s. Retrato en blanco y negro arriba y, debajo, una huella naranja que une lentes circulares dibujadas: el estudio, San Andrés de Giles, normas y datos, conversaciones y contacto. Link in bio, estilo Linktree.">
 <meta name="description" content="Juan Patricio Addesso, arquitecto y surtecto. Todos los caminos de Surtectura.s, desde la pampa.">

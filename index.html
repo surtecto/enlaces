@@ -123,4 +123,14 @@ const S=[
  ['pod','Surtectura, el podcast','En Spotify, para escuchar mateando.','https://open.spotify.com/show/6XBA2hE2Hd4yZNisdPLKgI'],
  ['kick','En vivo por Kick','Se debate. Y no siempre estamos de acuerdo.','https://kick.com/surtecto']]]];
 document.getElementById('m').innerHTML=S.map(([t,b,h,L])=>`<section style="--b:${b};${h?`--h:${h};`:''}${b=='#DAD7CF'?'color:#1B1C1E':''}"><div class="col"><h2>${t}</h2><ul>${L.map(([d,n,f,u],i)=>`<li>${i<L.length-1?'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 62 100 38 100 100"/></svg>':''}<a href="${u}" target="_blank" rel="noopener"><i>${D[d]}</i><span><b>${n}</b><em class="voz">${f}</em></span></a></li>`).join('')}</ul></div></section>`).join('');
-}</script></body></html>
+}</script><script>
+/* Cuenta qué enlace se toca, en el Google Analytics de surtectura.ar. Un evento por web: web_geosuelo, web_atlas_de_mensuras…
+   No cuenta la visita a esta página: eso ya lo hace Google Sites. */
+if(/github\.io$/.test(location.hostname)){
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config','G-RPDHR6R50L',{send_page_view:false,cookie_flags:'SameSite=None;Secure;Partitioned'});
+document.head.append(Object.assign(document.createElement('script'),{async:true,src:'https://www.googletagmanager.com/gtag/js?id=G-RPDHR6R50L'}));
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+const b=a.querySelector('li b'),h=a.href,n=b?b.textContent.replace(/^San Andrés de Giles, su /,''):/wa\.me/.test(h)?'WhatsApp':/^mailto/.test(h)?'mail':'surtectura.ar';
+gtag('event',('web_'+n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')).slice(0,40),{link_url:h,transport_type:'beacon'})},true)}
+</script></body></html>
